@@ -73,7 +73,7 @@ export const profile = {
     'Academic website of Matthew Romaya — relativistic computational chemistry, superheavy element chemistry, nuclear medicine, and clinical experience.',
 
   bio: [
-    'I am a biochemistry graduate from Oakland University (B.S., Summa Cum Laude, December 2026) and an incoming U.S. Department of Energy SULI Research Intern at Lawrence Berkeley National Laboratory’s 88-Inch Cyclotron facility.',
+    'I am a Biochemistry graduate from Oakland University (B.S., Summa Cum Laude, December 2026) and an incoming U.S. Department of Energy SULI Research Intern at Lawrence Berkeley National Laboratory’s 88-Inch Cyclotron facility.',
     'My research sits at the intersection of relativistic quantum chemistry, heavy- and superheavy-element (SHE) chemistry, and radiopharmaceutical design for targeted α-particle therapy (TAT). As an undergraduate in the Rusakov Research Group, I modeled aqueous dissociation pathways of [Au(IPr)X] complexes (F–Ts) and heavy-element adsorption on gold and amorphous silica surfaces. In Spring 2027, I will transition to experimental gas-phase chemistry of polonium (Po⁺) and lead (Pb⁺) ions at LBNL under Dr. Jennifer Pore.',
     'Alongside my research, I worked for over two years as a Medical Assistant at Get Well Urgent Care, combining hands-on patient care with a long-term goal of bridging physical chemistry and medicine.',
   ],
