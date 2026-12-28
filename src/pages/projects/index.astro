@@ -1,0 +1,63 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const projects = (await getCollection('projects'))
+  .filter((p) => !p.data.draft)
+  .sort((a, b) => b.data.year.localeCompare(a.data.year));
+---
+
+<BaseLayout title="Projects" description="Selected research, software, and coursework projects.">
+  <h1>Projects</h1>
+  <p class="lead">
+    Selected software, research prototypes, and coursework projects.
+  </p>
+
+  {projects.length === 0 ? (
+    <p class="muted">
+      Detailed project write-ups, repositories, and compiled manuscripts will be posted here once
+      associated work is published. In the meantime, see my <a href="/research">Research</a> and{' '}
+      <a href="/cv">CV</a> pages for an overview of ongoing projects.
+    </p>
+  ) : (
+    <div class="card-list">
+      {projects.map((project) => (
+        <article class="card">
+          <div class="card-header">
+            <h2 class="card-title">
+              <a href={`/projects/${project.id}`}>{project.data.title}</a>
+            </h2>
+            <span class="card-meta">{project.data.year}</span>
+          </div>
+          <p class="muted">{project.data.summary}</p>
+          {project.data.tags.length > 0 && (
+            <ul class="tag-list">
+              {project.data.tags.map((tag) => <li class="tag">{tag}</li>)}
+            </ul>
+          )}
+          <div class="card-links">
+            <a href={`/projects/${project.id}`}>Read write-up &rarr;</a>
+            {project.data.paperUrl && (
+              <a href={project.data.paperUrl} target="_blank" rel="noreferrer">PDF / Paper</a>
+            )}
+            {project.data.repoUrl && (
+              <a href={project.data.repoUrl} target="_blank" rel="noreferrer">Repository</a>
+            )}
+            {project.data.demoUrl && (
+              <a href={project.data.demoUrl} target="_blank" rel="noreferrer">Demo</a>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  )}
+</BaseLayout>
+
+<style>
+  .card-title {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    font-size: 1.2rem;
+  }
+</style>

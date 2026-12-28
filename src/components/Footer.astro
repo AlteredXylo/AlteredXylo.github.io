@@ -1,0 +1,58 @@
+---
+import { profile } from '../data/profile';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-copy">&copy; {year} {profile.name}</p>
+    <div class="footer-links">
+      {profile.links.email && <a href={`mailto:${profile.links.email}`}>Email</a>}
+      {profile.links.github && <a href={profile.links.github} target="_blank" rel="noreferrer">GitHub</a>}
+      {profile.links.scholar && <a href={profile.links.scholar} target="_blank" rel="noreferrer">Google Scholar</a>}
+      {profile.links.linkedin && <a href={profile.links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>}
+      {profile.links.orcid && <a href={profile.links.orcid} target="_blank" rel="noreferrer">ORCID</a>}
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    margin-top: auto;
+  }
+
+  .footer-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 1.5rem 1.5rem 2.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  .footer-copy {
+    margin: 0;
+    color: var(--text-muted);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.1rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+
+  .footer-links a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+</style>

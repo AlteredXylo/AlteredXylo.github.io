@@ -1,0 +1,56 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const notes = (await getCollection('notes'))
+  .filter((note) => !note.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+function formatDate(date: Date) {
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+---
+
+<BaseLayout title="Notes" description="Reading notes, technical write-ups, and reflections.">
+  <h1>Notes</h1>
+  <p class="lead">
+    Reading notes, technical write-ups, and thoughts along the way.
+  </p>
+
+  {notes.length === 0 ? (
+    <p class="muted">No notes published yet.</p>
+  ) : (
+    <div class="card-list">
+      {notes.map((note) => (
+        <article class="card">
+          <div class="card-header">
+            <h2 class="card-title">
+              <a href={`/notes/${note.id}`}>{note.data.title}</a>
+            </h2>
+            <span class="card-meta">{formatDate(note.data.date)}</span>
+          </div>
+          <p class="muted">{note.data.description}</p>
+          {note.data.tags.length > 0 && (
+            <ul class="tag-list">
+              {note.data.tags.map((tag) => <li class="tag">{tag}</li>)}
+            </ul>
+          )}
+        </article>
+      ))}
+    </div>
+  )}
+</BaseLayout>
+
+<style>
+  .card-title {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    font-size: 1.2rem;
+  }
+</style>

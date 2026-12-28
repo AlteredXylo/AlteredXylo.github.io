@@ -1,0 +1,18 @@
+{
+  "name": "grad-website",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "build:cv": "pdflatex -interaction=nonstopmode -output-directory=cv cv/cv.tex && copy /Y cv\\cv.pdf public\\cv.pdf",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^5.7.0",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0"
+  }
+}

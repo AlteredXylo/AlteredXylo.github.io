@@ -1,0 +1,296 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../data/profile';
+
+const allProjects = await getCollection('projects');
+const featuredProjects = allProjects
+  .filter((p) => !p.data.draft && p.data.featured)
+  .sort((a, b) => b.data.year.localeCompare(a.data.year))
+  .slice(0, 3);
+
+const recentNotes = (await getCollection('notes'))
+  .filter((n) => !n.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+function formatDate(date: Date) {
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="hero-main">
+      <h1>{profile.name}</h1>
+      <p class="hero-subtitle">
+        {profile.role} · {profile.affiliation}
+      </p>
+      <div class="hero-links">
+        {profile.links.email && <a href={`mailto:${profile.links.email}`}>{profile.links.email}</a>}
+        {profile.links.github && <a href={profile.links.github} target="_blank" rel="noreferrer">GitHub</a>}
+        {profile.links.scholar && <a href={profile.links.scholar} target="_blank" rel="noreferrer">Google Scholar</a>}
+        {profile.links.linkedin && <a href={profile.links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>}
+        {profile.links.orcid && <a href={profile.links.orcid} target="_blank" rel="noreferrer">ORCID</a>}
+        <a href="/cv">CV</a>
+      </div>
+    </div>
+    <img
+      src="/portrait.jpg"
+      alt={`${profile.name} in front of the Meadow Brook Hall fountain at Oakland University`}
+      class="hero-portrait"
+      width="136"
+      height="136"
+    />
+  </section>
+
+  <section class="bio">
+    {profile.bio.map((paragraph) => <p>{paragraph}</p>)}
+
+    {profile.researchInterests.length > 0 && (
+      <div class="interests">
+        <span class="interests-label">Research Interests:</span>
+        <ul class="tag-list">
+          {profile.researchInterests.map((interest) => (
+            <li class="tag">{interest}</li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </section>
+
+  {profile.news.length > 0 && (
+    <section>
+      <h2>Updates</h2>
+      <ul class="news-list">
+        {profile.news.map((item) => (
+          <li>
+            <span class="news-date mono">{item.date}</span>
+            <span>{item.text}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {profile.publications.length > 0 && (
+    <section>
+      <div class="section-header">
+        <h2>Selected Research</h2>
+        <a href="/research">All research &rarr;</a>
+      </div>
+      <div class="card-list">
+        {profile.publications.slice(0, 2).map((pub) => (
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">{pub.title}</h3>
+              <span class="card-meta">{pub.year}</span>
+            </div>
+            <p class="pub-authors">
+              {pub.authors.map((author, idx) => (
+                <>
+                  {author.includes('Romaya') ? <strong>{author}</strong> : author}
+                  {idx < pub.authors.length - 1 ? ', ' : ''}
+                </>
+              ))}
+            </p>
+            <p class="pub-venue muted">
+              <em>{pub.venue}</em>
+              {pub.status && <> · {pub.status}</>}
+            </p>
+            {pub.summary && <p class="pub-summary">{pub.summary}</p>}
+            <div class="card-links">
+              {pub.pdfUrl && <a href={pub.pdfUrl} target="_blank" rel="noreferrer">PDF</a>}
+              {pub.codeUrl && <a href={pub.codeUrl} target="_blank" rel="noreferrer">Code</a>}
+              {pub.projectUrl && <a href={pub.projectUrl} target="_blank" rel="noreferrer">Project</a>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {featuredProjects.length > 0 && (
+    <section>
+      <div class="section-header">
+        <h2>Featured Projects</h2>
+        <a href="/projects">All projects &rarr;</a>
+      </div>
+      <div class="card-list">
+        {featuredProjects.map((project) => (
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">
+                <a href={`/projects/${project.id}`}>{project.data.title}</a>
+              </h3>
+              <span class="card-meta">{project.data.year}</span>
+            </div>
+            <p class="muted">{project.data.summary}</p>
+            {project.data.tags.length > 0 && (
+              <ul class="tag-list">
+                {project.data.tags.map((tag) => <li class="tag">{tag}</li>)}
+              </ul>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {recentNotes.length > 0 && (
+    <section>
+      <div class="section-header">
+        <h2>Recent Notes</h2>
+        <a href="/notes">All notes &rarr;</a>
+      </div>
+      <ul class="notes-list">
+        {recentNotes.map((note) => (
+          <li>
+            <a href={`/notes/${note.id}`}>{note.data.title}</a>
+            <span class="mono muted">{formatDate(note.data.date)}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section>
+    <h2>Contact</h2>
+    <p>
+      The best way to reach me is via email at{' '}
+      <a href={`mailto:${profile.links.email}`}>{profile.links.email}</a>. I am always happy to
+      chat about research collaborations, graduate programs, or open-source projects.
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.75rem;
+    margin-bottom: 1.85rem;
+  }
+
+  .hero-main {
+    min-width: 0;
+  }
+
+  .hero-portrait {
+    width: 136px;
+    height: 136px;
+    border-radius: 14px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  @media (max-width: 580px) {
+    .hero {
+      flex-direction: column-reverse;
+      align-items: flex-start;
+      gap: 1.15rem;
+    }
+
+    .hero-portrait {
+      width: 112px;
+      height: 112px;
+    }
+  }
+
+  .hero-subtitle {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    margin-bottom: 0.85rem;
+  }
+
+  .hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.15rem;
+    font-size: 0.92rem;
+  }
+
+  .interests {
+    margin-top: 1.35rem;
+  }
+
+  .interests-label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .news-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .news-list li {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 1rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .news-list li:last-child {
+    border-bottom: 0;
+  }
+
+  .news-date {
+    color: var(--text-muted);
+  }
+
+  .pub-authors {
+    font-size: 0.94rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .pub-venue {
+    font-size: 0.9rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .pub-summary {
+    font-size: 0.94rem;
+    margin-bottom: 0;
+  }
+
+  .notes-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .notes-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .notes-list li:last-child {
+    border-bottom: 0;
+  }
+
+  @media (max-width: 520px) {
+    .news-list li {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+  }
+</style>

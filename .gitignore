@@ -1,0 +1,28 @@
+# Build output
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# LaTeX build artifacts
+cv/*.aux
+cv/*.fdb_latexmk
+cv/*.fls
+cv/*.log
+cv/*.out
+cv/*.synctex.gz
+
+# Unpublished draft projects (remove from .gitignore once ready to publish)
+src/content/projects/honors-thesis-she.md
+src/content/projects/au-nhc-astatine.md

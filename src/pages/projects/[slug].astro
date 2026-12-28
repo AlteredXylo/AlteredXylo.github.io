@@ -1,0 +1,71 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects
+    .filter((project) => !project.data.draft)
+    .map((project) => ({
+      params: { slug: project.id },
+      props: { project },
+    }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+
+<BaseLayout title={project.data.title} description={project.data.summary}>
+  <a href="/projects" class="back-link">&larr; Back to Projects</a>
+
+  <article class="prose">
+    <header class="entry-header">
+      <span class="mono muted">{project.data.year}</span>
+      <h1>{project.data.title}</h1>
+      <p class="lead">{project.data.summary}</p>
+      {project.data.tags.length > 0 && (
+        <ul class="tag-list">
+          {project.data.tags.map((tag) => <li class="tag">{tag}</li>)}
+        </ul>
+      )}
+      <div class="card-links">
+        {project.data.repoUrl && (
+          <a class="btn" href={project.data.repoUrl} target="_blank" rel="noreferrer">View Repository</a>
+        )}
+        {project.data.demoUrl && (
+          <a class="btn" href={project.data.demoUrl} target="_blank" rel="noreferrer">Live Demo</a>
+        )}
+        {project.data.paperUrl && (
+          <a class="btn" href={project.data.paperUrl} target="_blank" rel="noreferrer">Read Paper</a>
+        )}
+      </div>
+    </header>
+
+    <hr />
+
+    <Content />
+  </article>
+</BaseLayout>
+
+<style>
+  .back-link {
+    display: inline-block;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    text-decoration: none;
+    color: var(--text-muted);
+  }
+
+  .back-link:hover {
+    color: var(--accent);
+  }
+
+  .entry-header h1 {
+    margin-top: 0.35rem;
+  }
+
+  .entry-header .lead {
+    margin-bottom: 0.9rem;
+  }
+</style>

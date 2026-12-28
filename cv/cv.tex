@@ -1,0 +1,267 @@
+\documentclass[10.5pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{charter}
+\usepackage{microtype}
+\usepackage[margin=0.72in]{geometry}
+\usepackage[table,dvipsnames]{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+
+% Palette matching the website
+\definecolor{accent}{HTML}{1E4E8C}
+\definecolor{ink}{HTML}{18181B}
+\definecolor{muted}{HTML}{575960}
+\definecolor{rulegray}{HTML}{D4D8DF}
+\definecolor{tint}{HTML}{F4F6FA}
+\definecolor{headbg}{HTML}{EAF0F8}
+
+\color{ink}
+\setstretch{1.1}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\renewcommand{\arraystretch}{1.24}
+
+% Left-aligned ragged-right X column (prevents awkward hyphenation in tables)
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+% Page numbering
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\small\color{muted}Matthew Anmar Romaya \textperiodcentered\ Curriculum Vitae \textperiodcentered\ Page \thepage}
+
+% Unbreakable section heading with rule
+\newcommand{\cvsection}[1]{%
+  \needspace{6\baselineskip}%
+  \vspace{13pt}%
+  {\large\bfseries\color{accent}#1}\\[-4pt]
+  {\color{accent}\rule{\linewidth}{0.8pt}}\vspace{6pt}\par\nopagebreak
+}
+
+% Subheading
+\newcommand{\cvsubhead}[1]{%
+  \needspace{4\baselineskip}%
+  \vspace{8pt}{\normalsize\bfseries\color{ink}#1}\vspace{4pt}\par\nopagebreak
+}
+
+% Bullet lists with comfortable spacing
+\setlist[itemize]{
+  leftmargin=1.4em,
+  topsep=3.5pt,
+  itemsep=2.5pt,
+  parsep=0pt,
+  partopsep=0pt
+}
+
+% Helper macro for dated experience/education headers
+\newcommand{\cventry}[4]{%
+  \needspace{4\baselineskip}%
+  \noindent\begin{tabularx}{\linewidth}{@{}L r@{}}
+    {\bfseries #1} & \textcolor{muted}{\small #2} \\[-1pt]
+    \if\relax\detokenize{#3}\relax\else
+      \textcolor{muted}{\textit{#3}} & \textcolor{muted}{\small #4} \\
+    \fi
+  \end{tabularx}\vspace{-2pt}\nopagebreak%
+}
+
+\begin{document}
+\thispagestyle{empty}
+
+% --- HEADER ---
+\begin{center}
+  {\LARGE\bfseries\color{accent} Matthew Anmar Romaya, B.S.}\\[4pt]
+  {\small\color{muted} Biochemistry \;\textperiodcentered\; Relativistic Computational Chemistry \;\textperiodcentered\; Superheavy Element Chemistry}\\[5pt]
+  {\small
+    \href{mailto:matthewromaya@gmail.com}{matthewromaya@gmail.com} \;\textcolor{rulegray}{|}\;
+    \href{https://github.com/AlteredXylo}{github.com/AlteredXylo} \;\textcolor{rulegray}{|}\;
+    \href{https://www.linkedin.com/in/matthew-romaya}{linkedin.com/in/matthew-romaya} \\
+    \href{https://orcid.org/0009-0006-6844-0194}{orcid.org/0009-0006-6844-0194} \;\textcolor{rulegray}{|}\;
+    \href{https://AlteredXylo.github.io}{AlteredXylo.github.io}
+  }
+\end{center}
+\vspace{-2pt}
+
+% --- EDUCATION ---
+\cvsection{Education}
+\cventry{B.S. in Biochemistry \normalfont(Minors in Biology and Mathematics)}{09/2024 -- 12/2026}{Oakland University, Young Honors College}{Rochester, MI}
+\begin{itemize}
+  \item \textbf{Cumulative GPA: 3.94 / 4.00} --- completed in 2.5 years with 159 total earned credits, including three graduate-level courses and a 4.00 GPA across a 20-credit final semester.
+  \item \textbf{Graduation Honors:} University Honors (\textit{Summa Cum Laude}), Departmental Honors in Biochemistry, Presidential Award (Presidential Medallion), Young Honors College Graduate.
+  \item \textbf{Honors Thesis:} \textit{Towards Predictive Chemistry of Superheavy Elements (SHEs) and Their Lighter Homologs} (Advisor: Dr.\ Alexander A.\ Rusakov) --- awarded \textbf{Thesis with Distinction} and the \textbf{Honors College Thesis Award}.
+\end{itemize}
+
+\cvsubhead{Graduate-Level Coursework}
+{\small
+\begin{tabularx}{\linewidth}{@{}l L c@{}}
+  \toprule
+  \rowcolor{headbg}
+  \textbf{Course} & \textbf{Title} & \textbf{Grade} \\
+  \midrule
+  \texttt{PHY 5520} & Theoretical Physics & \textbf{\textcolor{accent}{A}} \\
+  \rowcolor{tint}
+  \texttt{CHM 5902} & Topics in Biochemistry & \textbf{\textcolor{accent}{A}} \\
+  \texttt{CHM 5901} & Topics in Organic Chemistry & \textbf{\textcolor{accent}{A}} \\
+  \bottomrule
+\end{tabularx}
+}
+
+\cvsubhead{Chemistry \& Biochemistry}
+{\small
+\begin{tabularx}{\linewidth}{@{}l L c@{}}
+  \toprule
+  \rowcolor{headbg}
+  \textbf{Course} & \textbf{Title} & \textbf{Grade} \\
+  \midrule
+  \texttt{CHM 3420 / 3430} & Physical Chemistry I \& II & \textbf{\textcolor{accent}{A / A}} \\
+  \rowcolor{tint}
+  \texttt{BCM 4254 / 4256 / 4257} & Biochemistry I, II \& Laboratory & \textbf{\textcolor{accent}{A / A / A}} \\
+  \texttt{CHM 3250} & Analytical Chemistry & \textbf{\textcolor{accent}{A}} \\
+  \rowcolor{tint}
+  \texttt{CHM 2340 / 2350 / 2370} & Organic Chemistry I, II \& Laboratory & \textbf{\textcolor{accent}{A / A / A}} \\
+  \bottomrule
+\end{tabularx}
+}
+
+\cvsubhead{Mathematics \& Physics}
+{\small
+\begin{tabularx}{\linewidth}{@{}l L l c@{}}
+  \toprule
+  \rowcolor{headbg}
+  \textbf{Course} & \textbf{Title} & \textbf{Institution} & \textbf{Grade} \\
+  \midrule
+  \texttt{MTH 3002} & Introduction to Advanced Mathematical Thinking & Oakland University & \textbf{\textcolor{accent}{A}} \\
+  \rowcolor{tint}
+  \texttt{STA 2226} & Applied Probability and Statistics & Oakland University & \textbf{\textcolor{accent}{A}} \\
+  \texttt{APM 2559} & Intro Differential Equations & Macomb CC & \textbf{\textcolor{accent}{A}} \\
+  \rowcolor{tint}
+  \texttt{MTH 2554} & Multivariable Calculus & Macomb CC & \textbf{\textcolor{accent}{A}} \\
+  \texttt{MTH 2775} & Linear Algebra & Macomb CC & \textbf{\textcolor{accent}{A}} \\
+  \bottomrule
+\end{tabularx}
+}
+
+\newpage
+
+% --- RESEARCH EXPERIENCE ---
+\cvsection{Research Experience}
+
+\cventry{DOE SULI Research Intern}{01/2027 -- 04/2027}{Lawrence Berkeley National Laboratory --- 88-Inch Cyclotron (Advisor: Dr.\ Jennifer Pore)}{Berkeley, CA}
+\begin{itemize}
+  \item Selected for the 16-week U.S.\ Department of Energy Science Undergraduate Laboratory Internship (SULI) in the Physical Sciences Area.
+  \item Conducting experimental research on \textit{``Gas Phase Chemistry of Polonium: Establishing a Benchmark for SHEs''}, investigating gas-phase reactivity of Po\textsuperscript{+} and Pb\textsuperscript{+} ions with reactive gases to characterize relativistic chemical behavior and establish experimental benchmarks for superheavy elements.
+\end{itemize}
+\vspace{7pt}
+
+\cventry{Computational Chemistry Research Assistant}{09/2025 -- 12/2026}{Rusakov Research Group, Oakland University (Advisor: Dr.\ Alexander A.\ Rusakov)}{Rochester, MI}
+\begin{itemize}
+  \item Prepared molecular geometries and executed two-component relativistic Density Functional Theory (2c-RDFT) and scalar DLPNO-CCSD(T$_0$)/CBS calculations using ORCA, Gaussian, and Turbomole.
+  \item Analyzed aqueous dissociation thermochemistry, geometry optimizations, and harmonic frequency calculations for [Au(IPr)X] complexes (X = F--Ts) relevant to \textsuperscript{211}At targeted $\alpha$-particle therapy (TAT).
+\end{itemize}
+\vspace{7pt}
+
+\cventry{Undergraduate Honors Thesis Researcher}{09/2024 -- 12/2026}{Department of Chemistry, Oakland University (Advisor: Dr.\ Alexander A.\ Rusakov)}{Rochester, MI}
+\begin{itemize}
+  \item Modeled surface adsorption of heavy and superheavy elements (halogens, Hg/Cn, Tl/Nh, At) on metallic gold and neutral amorphous silica (SiO$_2$) defect surfaces at the 2c-RDFT PBE0-D4 level.
+  \item Demonstrated how relativistic effects and surface heterogeneity jointly challenge simple periodic-table homology.
+\end{itemize}
+\vspace{7pt}
+
+\cventry{Environmental Chemistry Research Assistant}{02/2025 -- 09/2025}{Oakland University}{Rochester, MI}
+\begin{itemize}
+  \item Collected wastewater/sewage samples and prepared experimental assays for biological surveillance.
+  \item Quantified viral RNA targets within environmental samples using Droplet Digital PCR (ddPCR).
+\end{itemize}
+
+% --- CLINICAL EXPERIENCE ---
+\cvsection{Clinical Experience}
+
+\cventry{Medical Assistant}{11/2024 -- 12/2026}{Get Well Urgent Care}{Michigan}
+\begin{itemize}
+  \item Executed patient triage, medical histories, vital signs, and technical procedures including 12-lead EKGs, venipunctures (blood draws), and ocular/aural lavages.
+  \item Maintained electronic health records (EHR) and supported clinical workflows across a diverse patient population in strict compliance with PHI and HIPAA standards.
+\end{itemize}
+
+\newpage
+
+% --- PUBLICATIONS ---
+\cvsection{Publications}
+{\small
+\begin{tabularx}{\linewidth}{@{}l L@{}}
+  \toprule
+  \rowcolor{headbg}
+  \textbf{Year} & \textbf{Citation \& Status} \\
+  \midrule
+  2026 & Casetti, V.\ T., \textbf{Romaya, M.\ A.}, Alabbas, H., \& Rusakov, A.\ A.\ ``Thermodynamically preferred dissociation channels of the \textit{N}-heterocyclic carbene complexes [Au(IPr)X] in water: a relativistic study across the halogen series, including astatine and tennessine.'' \textit{Manuscript in preparation for submission to Inorganic Chemistry Frontiers.} \\
+  \bottomrule
+\end{tabularx}
+}
+
+% --- CONFERENCE PRESENTATIONS ---
+\cvsection{Conference Presentations}
+{\small
+\begin{tabularx}{\linewidth}{@{}l l L@{}}
+  \toprule
+  \rowcolor{headbg}
+  \textbf{Date} & \textbf{Format} & \textbf{Title, Authors \& Venue} \\
+  \midrule
+  10/2026 & \textbf{Oral} & \textit{Towards Predictive Chemistry of Superheavy Elements (SHEs) and Their Lighter Homologs.} \textbf{Matthew Romaya}. 2026 ACS Midwest Regional Meeting (MWRM), Kansas State University, Manhattan, KS (Oct.\ 25--27, 2026). \\
+  \rowcolor{tint}
+  05/2026 & \textbf{Poster} & \textit{Adsorption Models of the Chemical Homologs of Super-Heavy Elements.} \textbf{Matthew Romaya}, Sahas Ravoor, Zirou Xie, Jahanzaib Qamar, Vincent Casetti, Hadie Alabbas, Alexander A.\ Rusakov, Ph.D.\ 56th Annual Midwest Theoretical \& Computational Chemistry Conference (MWTCC56), University of Minnesota (May 21--23, 2026). \textbf{\textcolor{accent}{Best Poster Award.}} \\
+  11/2025 & \textbf{Poster} & \textit{Adsorption Models of the Chemical Homologs of Super-Heavy Elements (SHEs) on Amorphous Silica (SiO$_2$).} \textbf{Matthew Romaya}, Sahas Ravoor, Zirou Xie, Jahanzaib Qamar, Vincent Casetti, Hadie Alabbas, Alexander A.\ Rusakov, Ph.D.\ 19th Annual West Michigan Regional Undergraduate Science Research Conference (WMRUGS19), Van Andel Institute (Nov.\ 8, 2025). \\
+  \bottomrule
+\end{tabularx}
+}
+
+% --- HONORS & AWARDS ---
+\cvsection{Honors \& Awards}
+{\small
+\begin{tabularx}{\linewidth}{@{}l L l@{}}
+  \toprule
+  \rowcolor{headbg}
+  \textbf{Date} & \textbf{Award / Distinction} & \textbf{Institution / Organization} \\
+  \midrule
+  2027 & \textbf{DOE SULI Fellowship} & Lawrence Berkeley National Lab \\
+  \rowcolor{tint}
+  12/2026 & \textbf{University Honors (\textit{Summa Cum Laude})} \& \textbf{Departmental Honors} & Oakland University \\
+  12/2026 & \textbf{Presidential Award (Presidential Medallion)} & Oakland University \\
+  \rowcolor{tint}
+  12/2026 & \textbf{Thesis with Distinction} \& \textbf{Honors College Thesis Award} & Young Honors College, OU \\
+  06/2026 & \textbf{American Chemical Society Award in Physical Chemistry} & American Chemical Society \\
+  \rowcolor{tint}
+  06/2026 & \textbf{The Lisa Flynn Endowed Fund Scholarship} & Oakland University \\
+  05/2026 & \textbf{Best Poster Award} & MWTCC56, Univ.\ of Minnesota \\
+  \rowcolor{tint}
+  2025--2026 & \textbf{President's List} (3$\times$), \textbf{Dean's List} (2$\times$), \& \textbf{Semester Honors} & Oakland Univ.\ / Macomb CC \\
+  \bottomrule
+\end{tabularx}
+}
+
+% --- TECHNICAL & LABORATORY SKILLS ---
+\cvsection{Technical \& Laboratory Skills}
+{\small
+\begin{tabularx}{\linewidth}{@{}l L@{}}
+  \toprule
+  \rowcolor{headbg}
+  \textbf{Category} & \textbf{Tools, Methods \& Instrumentation} \\
+  \midrule
+  \textbf{Computational} & ORCA, Gaussian, Turbomole, Linux environment, Shell/Bash scripting \\
+  \rowcolor{tint}
+  \textbf{Programming \& Typesetting} & Python (NumPy, Matplotlib), MATLAB, R, \LaTeX, Typst, Git \\
+  \textbf{Instrumentation} & Droplet Digital PCR (ddPCR), Gas Chromatography (GC), High-Performance Liquid Chromatography (HPLC) \\
+  \bottomrule
+\end{tabularx}
+}
+
+% --- REFERENCES ---
+\cvsection{References}
+{\small Available upon request.}
+
+\end{document}

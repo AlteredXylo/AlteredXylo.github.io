@@ -1,0 +1,172 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../data/profile';
+
+const researchExperience = profile.experience.filter((e) => e.category === 'research');
+---
+
+<BaseLayout title="Research" description="Research interests, publications, presentations, and lab experience.">
+  <h1>Research</h1>
+  <p class="lead">
+    Relativistic quantum chemistry, superheavy element chemistry, and radiopharmaceutical modeling.
+  </p>
+
+  <section>
+    <h2>Research Interests</h2>
+    <ul class="tag-list">
+      {profile.researchInterests.map((interest) => (
+        <li class="tag">{interest}</li>
+      ))}
+    </ul>
+  </section>
+
+  <section>
+    <h2>Publications &amp; Manuscripts</h2>
+    {profile.publications.length === 0 ? (
+      <p class="muted">Publications coming soon.</p>
+    ) : (
+      <div class="card-list">
+        {profile.publications.map((pub) => (
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">{pub.title}</h3>
+              <span class="card-meta">{pub.year}</span>
+            </div>
+            <p class="pub-authors">
+              {pub.authors.map((author, idx) => (
+                <>
+                  {author.includes('Romaya') ? <strong>{author}</strong> : author}
+                  {idx < pub.authors.length - 1 ? ', ' : ''}
+                </>
+              ))}
+            </p>
+            <p class="pub-venue muted">
+              <em>{pub.venue}</em>
+              {pub.status && <> · {pub.status}</>}
+            </p>
+            {pub.summary && <p class="pub-summary">{pub.summary}</p>}
+            {(pub.pdfUrl || pub.codeUrl || pub.projectUrl) && (
+              <div class="card-links">
+                {pub.pdfUrl && <a href={pub.pdfUrl} target="_blank" rel="noreferrer">PDF</a>}
+                {pub.codeUrl && <a href={pub.codeUrl} target="_blank" rel="noreferrer">Code</a>}
+                {pub.projectUrl && <a href={pub.projectUrl} target="_blank" rel="noreferrer">Project Page</a>}
+              </div>
+            )}
+            {pub.bibtex && (
+              <details class="bibtex">
+                <summary>BibTeX</summary>
+                <pre><code>{pub.bibtex}</code></pre>
+              </details>
+            )}
+          </article>
+        ))}
+      </div>
+    )}
+  </section>
+
+  {profile.presentations.length > 0 && (
+    <section>
+      <h2>Conference Presentations</h2>
+      <div class="card-list">
+        {profile.presentations.map((pres) => (
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">{pres.title}</h3>
+              <span class="card-meta">{pres.date}</span>
+            </div>
+            <p class="pub-authors">
+              {pres.authors.map((author, idx) => (
+                <>
+                  {author.includes('Romaya') ? <strong>{author}</strong> : author}
+                  {idx < pres.authors.length - 1 ? ', ' : ''}
+                </>
+              ))}
+            </p>
+            <p class="pub-venue muted">
+              {pres.type} · <em>{pres.venue}</em> · {pres.location}
+              {pres.award && <> · <strong>{pres.award}</strong></>}
+            </p>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section>
+    <h2>Research Experience</h2>
+    <div class="timeline">
+      {researchExperience.map((item) => (
+        <div class="timeline-item">
+          <div class="card-header">
+            <h3>{item.role}</h3>
+            <span class="card-meta">{item.period}</span>
+          </div>
+          <p class="muted">
+            {item.organization} · {item.location}
+            {item.advisor && <> · Advisor: {item.advisor}</>}
+          </p>
+          <ul>
+            {item.highlights.map((bullet) => <li>{bullet}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .pub-authors {
+    font-size: 0.94rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .pub-venue {
+    font-size: 0.9rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .pub-venue:last-child {
+    margin-bottom: 0;
+  }
+
+  .pub-summary {
+    font-size: 0.94rem;
+    margin-bottom: 0;
+  }
+
+  .bibtex {
+    margin-top: 0.85rem;
+    font-size: 0.88rem;
+  }
+
+  .bibtex summary {
+    cursor: pointer;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+  }
+
+  .bibtex summary:hover {
+    color: var(--accent);
+  }
+
+  .bibtex pre {
+    margin-top: 0.5rem;
+    margin-bottom: 0;
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .timeline-item h3 {
+    margin: 0;
+  }
+
+  .timeline-item p {
+    margin-bottom: 0.55rem;
+    font-size: 0.93rem;
+  }
+</style>
