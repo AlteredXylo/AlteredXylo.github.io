@@ -1,4 +1,5 @@
 export interface Publication {
+  slug: string;
   title: string;
   authors: string[];
   venue: string;
@@ -68,21 +69,25 @@ export const profile = {
   fullName: 'Matthew Anmar Romaya',
   role: 'DOE SULI Research Intern · B.S. in Biochemistry',
   affiliation: 'Lawrence Berkeley National Laboratory / Oakland University',
+  heroSubtitles: [
+    'DOE SULI Research Intern · Lawrence Berkeley National Laboratory',
+    'Oakland University · B.S. in Biochemistry',
+  ],
   location: 'Rochester, MI · Berkeley, CA',
   tagline:
     'Academic website of Matthew Romaya — relativistic computational chemistry, superheavy element chemistry, nuclear medicine, and clinical experience.',
 
   bio: [
-    'I am a Biochemistry graduate from Oakland University (B.S., Summa Cum Laude, December 2026) and an incoming U.S. Department of Energy SULI Research Intern at Lawrence Berkeley National Laboratory’s 88-Inch Cyclotron facility.',
-    'My research sits at the intersection of relativistic quantum chemistry, heavy- and superheavy-element (SHE) chemistry, and radiopharmaceutical design for targeted α-particle therapy (TAT). As an undergraduate in the Rusakov Research Group, I modeled aqueous dissociation pathways of [Au(IPr)X] complexes (F–Ts) and heavy-element adsorption on gold and amorphous silica surfaces. In Spring 2027, I will transition to experimental gas-phase chemistry of polonium (Po⁺) and lead (Pb⁺) ions at LBNL under Dr. Jennifer Pore.',
+    'I am a Biochemistry graduate from Oakland University (B.S., Summa Cum Laude, December 2026) and an incoming U.S. Department of Energy SULI Research Intern at Lawrence Berkeley National Laboratory’s 88-Inch Cyclotron facility for the Spring 2027 term.',
+    'My research sits at the intersection of relativistic quantum chemistry, heavy- and superheavy-element (SHE) chemistry, and radiopharmaceutical design for targeted α-particle therapy (TAT). As an undergraduate in the Rusakov Research Group, I modeled aqueous dissociation pathways of [Au(IPr)X] complexes (F–Ts) and heavy-element adsorption on gold and amorphous silica surfaces. At LBNL, I will transition to experimental gas-phase chemistry of polonium (Po⁺) and lead (Pb⁺) ions under Dr. Jennifer Pore.',
     'Alongside my research, I worked for over two years as a Medical Assistant at Get Well Urgent Care, combining hands-on patient care with a long-term goal of bridging physical chemistry and medicine.',
   ],
 
   researchInterests: [
     'Relativistic Quantum Chemistry',
     'Superheavy Element (SHE) Chemistry',
-    'Targeted α-Particle Therapy (²¹¹At)',
     'Gas-Phase Ion Chemistry',
+    'Targeted α-Particle Therapy (²¹¹At)',
     'Heavy-Element Surface Adsorption',
   ],
 
@@ -99,28 +104,53 @@ export const profile = {
   news: [
     {
       date: '2027-01',
-      text: 'Starting DOE SULI Fellowship at Lawrence Berkeley National Laboratory (88-Inch Cyclotron, mentored by Dr. Jennifer Pore) studying gas-phase chemistry of polonium.',
+      text: 'Starting DOE SULI Fellowship at LBNL (88-Inch Cyclotron; Dr. Jennifer Pore) studying gas-phase Po⁺ and Pb⁺ ion chemistry.',
     },
     {
       date: '2026-12',
-      text: 'Graduated Summa Cum Laude from Oakland University with a B.S. in Biochemistry (minors in Biology & Mathematics, 3.94 GPA) and received the Honors College Thesis Award and Presidential Medallion.',
+      text: 'Graduated Summa Cum Laude from Oakland University with B.S. in Biochemistry (Biology & Mathematics minors, 3.94 GPA); earned Departmental Honors and Presidential Medallion.',
+    },
+    {
+      date: '2026-12',
+      text: 'Defended Honors Thesis on predictive superheavy-element chemistry (Dr. Alexander A. Rusakov); awarded Thesis with Distinction and Honors College Thesis Award.',
     },
     {
       date: '2026-10',
-      text: 'Delivered an oral presentation at the 2026 ACS Midwest Regional Meeting (MWRM) at Kansas State University on predictive chemistry of superheavy elements.',
+      text: 'Delivered oral presentation at 2026 ACS Midwest Regional Meeting (MWRM), Kansas State University, on predictive superheavy-element chemistry.',
     },
     {
       date: '2026-06',
-      text: 'Received the American Chemical Society Award in Physical Chemistry and The Lisa Flynn Endowed Fund Scholarship.',
+      text: 'Received ACS Award in Physical Chemistry and Lisa Flynn Endowed Fund Scholarship.',
     },
     {
       date: '2026-05',
-      text: 'Won the Best Poster Award at the 56th Annual Midwest Theoretical & Computational Chemistry Conference (MWTCC56) at the University of Minnesota.',
+      text: 'Won Best Poster Award at MWTCC56 (University of Minnesota) for poster on adsorption models of superheavy-element homologs.',
+    },
+    {
+      date: '2025-11',
+      text: 'Presented poster on adsorption models of superheavy-element homologs on amorphous silica (SiO₂) at WMRUGS19 (Van Andel Institute).',
+    },
+    {
+      date: '2025-09',
+      text: 'Joined Rusakov Research Group as Computational Chemistry Research Assistant modeling aqueous dissociation of [Au(IPr)X] complexes for ²¹¹At targeted α-particle therapy.',
+    },
+    {
+      date: '2025-02',
+      text: 'Began Environmental Chemistry Research Assistantship at Oakland University quantifying wastewater viral RNA via ddPCR.',
+    },
+    {
+      date: '2024-11',
+      text: 'Joined Get Well Urgent Care as Medical Assistant.',
+    },
+    {
+      date: '2024-09',
+      text: 'Entered Oakland University Young Honors College; began undergraduate thesis research with Dr. Alexander A. Rusakov on heavy-element surface adsorption.',
     },
   ] as NewsItem[],
 
   publications: [
     {
+      slug: 'au-ipr-x-aqueous-dissociation',
       title:
         'Thermodynamically preferred dissociation channels of the N-heterocyclic carbene complexes [Au(IPr)X] in water: a relativistic study across the halogen series, including astatine and tennessine',
       authors: [

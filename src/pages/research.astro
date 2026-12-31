@@ -26,40 +26,55 @@ const researchExperience = profile.experience.filter((e) => e.category === 'rese
       <p class="muted">Publications coming soon.</p>
     ) : (
       <div class="card-list">
-        {profile.publications.map((pub) => (
-          <article class="card">
-            <div class="card-header">
-              <h3 class="card-title">{pub.title}</h3>
-              <span class="card-meta">{pub.year}</span>
-            </div>
-            <p class="pub-authors">
-              {pub.authors.map((author, idx) => (
-                <>
-                  {author.includes('Romaya') ? <strong>{author}</strong> : author}
-                  {idx < pub.authors.length - 1 ? ', ' : ''}
-                </>
-              ))}
-            </p>
-            <p class="pub-venue muted">
-              <em>{pub.venue}</em>
-              {pub.status && <> · {pub.status}</>}
-            </p>
-            {pub.summary && <p class="pub-summary">{pub.summary}</p>}
-            {(pub.pdfUrl || pub.codeUrl || pub.projectUrl) && (
-              <div class="card-links">
-                {pub.pdfUrl && <a href={pub.pdfUrl} target="_blank" rel="noreferrer">PDF</a>}
-                {pub.codeUrl && <a href={pub.codeUrl} target="_blank" rel="noreferrer">Code</a>}
-                {pub.projectUrl && <a href={pub.projectUrl} target="_blank" rel="noreferrer">Project Page</a>}
+        {profile.publications.map((pub) => {
+          const publicUrl = pub.projectUrl || pub.pdfUrl;
+          const cardHref = publicUrl || `/research/${pub.slug}`;
+          const isExternal = Boolean(publicUrl);
+
+          return (
+            <article class="card card-interactive">
+              <div class="card-header">
+                <h3 class="card-title">
+                  <a
+                    class="card-stretched-link"
+                    href={cardHref}
+                    target={isExternal ? '_blank' : undefined}
+                    rel={isExternal ? 'noreferrer' : undefined}
+                  >
+                    {pub.title}
+                  </a>
+                </h3>
+                <span class="card-meta">{pub.year}</span>
               </div>
-            )}
-            {pub.bibtex && (
-              <details class="bibtex">
-                <summary>BibTeX</summary>
-                <pre><code>{pub.bibtex}</code></pre>
-              </details>
-            )}
-          </article>
-        ))}
+              <p class="pub-authors">
+                {pub.authors.map((author, idx) => (
+                  <>
+                    {author.includes('Romaya') ? <strong>{author}</strong> : author}
+                    {idx < pub.authors.length - 1 ? ', ' : ''}
+                  </>
+                ))}
+              </p>
+              <p class="pub-venue muted">
+                <em>{pub.venue}</em>
+                {pub.status && <> · {pub.status}</>}
+              </p>
+              {pub.summary && <p class="pub-summary">{pub.summary}</p>}
+              {(pub.pdfUrl || pub.codeUrl || pub.projectUrl) && (
+                <div class="card-links">
+                  {pub.pdfUrl && <a href={pub.pdfUrl} target="_blank" rel="noreferrer">PDF</a>}
+                  {pub.codeUrl && <a href={pub.codeUrl} target="_blank" rel="noreferrer">Code</a>}
+                  {pub.projectUrl && <a href={pub.projectUrl} target="_blank" rel="noreferrer">Project Page</a>}
+                </div>
+              )}
+              {pub.bibtex && (
+                <details class="bibtex">
+                  <summary>BibTeX</summary>
+                  <pre><code>{pub.bibtex}</code></pre>
+                </details>
+              )}
+            </article>
+          );
+        })}
       </div>
     )}
   </section>

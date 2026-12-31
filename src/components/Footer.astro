@@ -8,9 +8,9 @@ const year = new Date().getFullYear();
     <p class="footer-copy">&copy; {year} {profile.name}</p>
     <div class="footer-links">
       {profile.links.email && <a href={`mailto:${profile.links.email}`}>Email</a>}
-      {profile.links.github && <a href={profile.links.github} target="_blank" rel="noreferrer">GitHub</a>}
-      {profile.links.scholar && <a href={profile.links.scholar} target="_blank" rel="noreferrer">Google Scholar</a>}
       {profile.links.linkedin && <a href={profile.links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>}
+      {profile.links.scholar && <a href={profile.links.scholar} target="_blank" rel="noreferrer">Google Scholar</a>}
+      {profile.links.github && <a href={profile.links.github} target="_blank" rel="noreferrer">GitHub</a>}
       {profile.links.orcid && <a href={profile.links.orcid} target="_blank" rel="noreferrer">ORCID</a>}
     </div>
   </div>

@@ -28,14 +28,16 @@ function formatDate(date: Date) {
   <section class="hero">
     <div class="hero-main">
       <h1>{profile.name}</h1>
-      <p class="hero-subtitle">
-        {profile.role} · {profile.affiliation}
-      </p>
+      <div class="hero-subtitle">
+        {profile.heroSubtitles.map((line) => (
+          <p>{line}</p>
+        ))}
+      </div>
       <div class="hero-links">
         {profile.links.email && <a href={`mailto:${profile.links.email}`}>{profile.links.email}</a>}
-        {profile.links.github && <a href={profile.links.github} target="_blank" rel="noreferrer">GitHub</a>}
-        {profile.links.scholar && <a href={profile.links.scholar} target="_blank" rel="noreferrer">Google Scholar</a>}
         {profile.links.linkedin && <a href={profile.links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>}
+        {profile.links.scholar && <a href={profile.links.scholar} target="_blank" rel="noreferrer">Google Scholar</a>}
+        {profile.links.github && <a href={profile.links.github} target="_blank" rel="noreferrer">GitHub</a>}
         {profile.links.orcid && <a href={profile.links.orcid} target="_blank" rel="noreferrer">ORCID</a>}
         <a href="/cv">CV</a>
       </div>
@@ -67,14 +69,18 @@ function formatDate(date: Date) {
   {profile.news.length > 0 && (
     <section>
       <h2>Updates</h2>
-      <ul class="news-list">
-        {profile.news.map((item) => (
-          <li>
-            <span class="news-date mono">{item.date}</span>
-            <span>{item.text}</span>
-          </li>
-        ))}
-      </ul>
+      <div class="news-scroll-wrap">
+        <div class="news-scroll" tabindex="0" aria-label="Updates">
+          <ul class="news-list">
+            {profile.news.map((item) => (
+              <li>
+                <span class="news-date mono">{item.date}</span>
+                <span>{item.text}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </section>
   )}
 
@@ -85,32 +91,49 @@ function formatDate(date: Date) {
         <a href="/research">All research &rarr;</a>
       </div>
       <div class="card-list">
-        {profile.publications.slice(0, 2).map((pub) => (
-          <article class="card">
-            <div class="card-header">
-              <h3 class="card-title">{pub.title}</h3>
-              <span class="card-meta">{pub.year}</span>
-            </div>
-            <p class="pub-authors">
-              {pub.authors.map((author, idx) => (
-                <>
-                  {author.includes('Romaya') ? <strong>{author}</strong> : author}
-                  {idx < pub.authors.length - 1 ? ', ' : ''}
-                </>
-              ))}
-            </p>
-            <p class="pub-venue muted">
-              <em>{pub.venue}</em>
-              {pub.status && <> · {pub.status}</>}
-            </p>
-            {pub.summary && <p class="pub-summary">{pub.summary}</p>}
-            <div class="card-links">
-              {pub.pdfUrl && <a href={pub.pdfUrl} target="_blank" rel="noreferrer">PDF</a>}
-              {pub.codeUrl && <a href={pub.codeUrl} target="_blank" rel="noreferrer">Code</a>}
-              {pub.projectUrl && <a href={pub.projectUrl} target="_blank" rel="noreferrer">Project</a>}
-            </div>
-          </article>
-        ))}
+        {profile.publications.slice(0, 2).map((pub) => {
+          const publicUrl = pub.projectUrl || pub.pdfUrl;
+          const cardHref = publicUrl || `/research/${pub.slug}`;
+          const isExternal = Boolean(publicUrl);
+
+          return (
+            <article class="card card-interactive">
+              <div class="card-header">
+                <h3 class="card-title">
+                  <a
+                    class="card-stretched-link"
+                    href={cardHref}
+                    target={isExternal ? '_blank' : undefined}
+                    rel={isExternal ? 'noreferrer' : undefined}
+                  >
+                    {pub.title}
+                  </a>
+                </h3>
+                <span class="card-meta">{pub.year}</span>
+              </div>
+              <p class="pub-authors">
+                {pub.authors.map((author, idx) => (
+                  <>
+                    {author.includes('Romaya') ? <strong>{author}</strong> : author}
+                    {idx < pub.authors.length - 1 ? ', ' : ''}
+                  </>
+                ))}
+              </p>
+              <p class="pub-venue muted">
+                <em>{pub.venue}</em>
+                {pub.status && <> · {pub.status}</>}
+              </p>
+              {pub.summary && <p class="pub-summary">{pub.summary}</p>}
+              {(pub.pdfUrl || pub.codeUrl || pub.projectUrl) && (
+                <div class="card-links">
+                  {pub.pdfUrl && <a href={pub.pdfUrl} target="_blank" rel="noreferrer">PDF</a>}
+                  {pub.codeUrl && <a href={pub.codeUrl} target="_blank" rel="noreferrer">Code</a>}
+                  {pub.projectUrl && <a href={pub.projectUrl} target="_blank" rel="noreferrer">Project</a>}
+                </div>
+              )}
+            </article>
+          );
+        })}
       </div>
     </section>
   )}
@@ -206,9 +229,18 @@ function formatDate(date: Date) {
   }
 
   .hero-subtitle {
-    font-size: 1.05rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    font-size: 1rem;
+    line-height: 1.45;
     color: var(--text-muted);
     margin-bottom: 0.85rem;
+  }
+
+  .hero-subtitle p {
+    margin: 0;
+    color: inherit;
   }
 
   .hero-links {
@@ -223,11 +255,76 @@ function formatDate(date: Date) {
   }
 
   .interests-label {
+    display: block;
     font-size: 0.88rem;
     font-weight: 600;
     color: var(--text-muted);
     text-transform: uppercase;
     letter-spacing: 0.04em;
+  }
+
+  .interests .tag-list {
+    gap: 0.45rem 0.4rem;
+    margin-top: 0.55rem;
+    padding-left: 0;
+    justify-content: flex-start;
+  }
+
+  .interests .tag {
+    font-size: 0.72rem;
+    padding: 0.2rem 0.5rem;
+  }
+
+  .news-scroll-wrap {
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    overflow: hidden;
+  }
+
+  .news-scroll-wrap::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 10px;
+    bottom: 0;
+    height: 1.75rem;
+    background: linear-gradient(to bottom, transparent, var(--bg));
+    pointer-events: none;
+  }
+
+  .news-scroll {
+    max-height: 14rem;
+    overflow-y: scroll;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding: 0.25rem 0.75rem 1.25rem 1rem;
+  }
+
+  .news-scroll::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .news-scroll::-webkit-scrollbar-track {
+    background: var(--bg-subtle);
+  }
+
+  .news-scroll::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--text-muted) 45%, transparent);
+    border-radius: 999px;
+    border: 2px solid var(--bg-subtle);
+  }
+
+  .news-scroll::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    .news-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: var(--text-muted) var(--bg-subtle);
+    }
   }
 
   .news-list {
@@ -241,6 +338,9 @@ function formatDate(date: Date) {
     grid-template-columns: 5.5rem 1fr;
     gap: 1rem;
     padding: 0.45rem 0;
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.5;
     border-bottom: 1px solid var(--border);
   }
 

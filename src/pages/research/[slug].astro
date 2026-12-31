@@ -1,0 +1,159 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { profile, type Publication } from '../../data/profile';
+
+export function getStaticPaths() {
+  return profile.publications.map((pub) => ({
+    params: { slug: pub.slug },
+    props: { pub },
+  }));
+}
+
+interface Props {
+  pub: Publication;
+}
+
+const { pub } = Astro.props;
+const isPublic = Boolean(pub.projectUrl || pub.pdfUrl);
+---
+
+<BaseLayout title={pub.title} description={pub.summary ?? `${pub.title} (${pub.venue})`}>
+  <a href="/research" class="back-link">&larr; Back to Research</a>
+
+  <article class="pub-detail">
+    <header class="entry-header">
+      <div class="status-row">
+        <span class="status-badge mono">{pub.status ?? 'Unpublished'}</span>
+        <span class="mono muted">{pub.year}</span>
+      </div>
+      <h1>{pub.title}</h1>
+      <p class="pub-authors">
+        {pub.authors.map((author, idx) => (
+          <>
+            {author.includes('Romaya') ? <strong>{author}</strong> : author}
+            {idx < pub.authors.length - 1 ? ', ' : ''}
+          </>
+        ))}
+      </p>
+      <p class="pub-venue muted">
+        <em>{pub.venue}</em>
+      </p>
+    </header>
+
+    {!isPublic ? (
+      <div class="notice-card">
+        <h2>Not Yet Published</h2>
+        <p>
+          This project is currently{' '}
+          <strong>{(pub.status ?? 'in preparation').toLowerCase()}</strong> and has not been
+          published publicly yet. Once the manuscript or preprint is released, the full text and
+          supporting materials will be linked here.
+        </p>
+        <div class="notice-actions">
+          <a class="btn btn-explore-1" href="/research">Explore Research Here &rarr;</a>
+          <a class="btn btn-explore-2" href="/projects">Explore Projects Here &rarr;</a>
+          {profile.links.email && (
+            <a class="btn btn-email" href={`mailto:${profile.links.email}`}>Inquire by Email</a>
+          )}
+        </div>
+      </div>
+    ) : (
+      <div class="notice-actions">
+        {pub.pdfUrl && (
+          <a class="btn btn-primary" href={pub.pdfUrl} target="_blank" rel="noreferrer">Read Paper</a>
+        )}
+        {pub.projectUrl && (
+          <a class="btn" href={pub.projectUrl} target="_blank" rel="noreferrer">Project Page</a>
+        )}
+        {pub.codeUrl && (
+          <a class="btn" href={pub.codeUrl} target="_blank" rel="noreferrer">Code</a>
+        )}
+        <a class="btn btn-explore-1" href="/research">Explore Research Here &rarr;</a>
+        <a class="btn btn-explore-2" href="/projects">Explore Projects Here &rarr;</a>
+      </div>
+    )}
+
+    {pub.summary && (
+      <section class="overview">
+        <h2>Overview</h2>
+        <p>{pub.summary}</p>
+      </section>
+    )}
+  </article>
+</BaseLayout>
+
+<style>
+  .back-link {
+    display: inline-block;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    text-decoration: none;
+    color: var(--text-muted);
+  }
+
+  .back-link:hover {
+    color: var(--accent);
+  }
+
+  .status-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .status-badge {
+    font-size: 0.75rem;
+    padding: 0.18rem 0.6rem;
+    border-radius: 999px;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+  }
+
+  .entry-header h1 {
+    font-size: clamp(1.55rem, 3.2vw, 2rem);
+    margin-bottom: 0.65rem;
+  }
+
+  .pub-authors {
+    font-size: 0.96rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .pub-venue {
+    font-size: 0.94rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .notice-card {
+    padding: 1.35rem 1.45rem;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--bg-subtle);
+    margin-bottom: 2rem;
+  }
+
+  .notice-card h2 {
+    font-size: 1.15rem;
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .notice-card p {
+    margin-bottom: 1.15rem;
+    font-size: 0.95rem;
+  }
+
+  .notice-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .overview h2 {
+    margin-top: 1.75rem;
+  }
+</style>
