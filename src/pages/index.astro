@@ -15,12 +15,7 @@ const recentNotes = (await getCollection('notes'))
   .slice(0, 3);
 
 function formatDate(date: Date) {
-  return date.toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-    timeZone: 'UTC',
-  });
+  return date.toISOString().slice(0, 10);
 }
 ---
 
@@ -185,7 +180,7 @@ function formatDate(date: Date) {
   <section>
     <h2>Contact</h2>
     <p>
-      The best way to reach me is via email at{' '}
+      The best way to reach me is at{' '}
       <a href={`mailto:${profile.links.email}`}>{profile.links.email}</a>. I am always happy to
       chat about research collaborations, graduate programs, or open-source projects.
     </p>
@@ -198,7 +193,7 @@ function formatDate(date: Date) {
     align-items: center;
     justify-content: space-between;
     gap: 1.75rem;
-    margin-bottom: 1.85rem;
+    margin-bottom: 1.5rem;
   }
 
   .hero-main {
@@ -232,8 +227,9 @@ function formatDate(date: Date) {
     display: flex;
     flex-direction: column;
     gap: 0.15rem;
+    font-family: var(--font-sans);
     font-size: 1rem;
-    line-height: 1.45;
+    line-height: 1.5;
     color: var(--text-muted);
     margin-bottom: 0.85rem;
   }
@@ -248,31 +244,6 @@ function formatDate(date: Date) {
     flex-wrap: wrap;
     gap: 0.5rem 1.15rem;
     font-size: 0.92rem;
-  }
-
-  .interests {
-    margin-top: 1.35rem;
-  }
-
-  .interests-label {
-    display: block;
-    font-size: 0.88rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
-
-  .interests .tag-list {
-    gap: 0.45rem 0.4rem;
-    margin-top: 0.55rem;
-    padding-left: 0;
-    justify-content: flex-start;
-  }
-
-  .interests .tag {
-    font-size: 0.72rem;
-    padding: 0.2rem 0.5rem;
   }
 
   .news-scroll-wrap {
@@ -337,7 +308,7 @@ function formatDate(date: Date) {
     display: grid;
     grid-template-columns: 5.5rem 1fr;
     gap: 1rem;
-    padding: 0.45rem 0;
+    padding: 0.55rem 0;
     margin: 0;
     font-size: 0.94rem;
     line-height: 1.5;
@@ -354,12 +325,12 @@ function formatDate(date: Date) {
 
   .pub-authors {
     font-size: 0.94rem;
-    margin-bottom: 0.2rem;
+    margin-bottom: 0.25rem;
   }
 
   .pub-venue {
     font-size: 0.9rem;
-    margin-bottom: 0.65rem;
+    margin-bottom: 0.7rem;
   }
 
   .pub-summary {
@@ -379,7 +350,8 @@ function formatDate(date: Date) {
     align-items: baseline;
     gap: 1rem;
     flex-wrap: wrap;
-    padding: 0.5rem 0;
+    padding: 0.55rem 0;
+    margin: 0;
     border-bottom: 1px solid var(--border);
   }
 

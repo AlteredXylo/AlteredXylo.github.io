@@ -68,7 +68,7 @@ export const profile = {
   name: 'Matthew Romaya',
   fullName: 'Matthew Anmar Romaya',
   role: 'DOE SULI Research Intern · B.S. in Biochemistry',
-  affiliation: 'Lawrence Berkeley National Laboratory / Oakland University',
+  affiliation: 'Lawrence Berkeley National Laboratory · Oakland University',
   heroSubtitles: [
     'DOE SULI Research Intern · Lawrence Berkeley National Laboratory',
     'Oakland University · B.S. in Biochemistry',
@@ -181,7 +181,7 @@ export const profile = {
       authors: ['Matthew Romaya'],
       venue: '2026 ACS Midwest Regional Meeting (MWRM)',
       location: 'Kansas State University, Manhattan, KS',
-      date: 'Oct 25–27, 2026',
+      date: '2026-10',
     },
     {
       type: 'Poster Presentation',
@@ -198,7 +198,7 @@ export const profile = {
       venue:
         '56th Annual Midwest Theoretical & Computational Chemistry Conference (MWTCC56)',
       location: 'University of Minnesota, Minneapolis, MN',
-      date: 'May 21–23, 2026',
+      date: '2026-05',
       award: 'Best Poster Award',
     },
     {
@@ -217,7 +217,7 @@ export const profile = {
       venue:
         '19th Annual West Michigan Regional Undergraduate Science Research Conference (WMRUGS19)',
       location: 'Van Andel Institute, Grand Rapids, MI',
-      date: 'Nov 8, 2025',
+      date: '2025-11',
     },
   ] as Presentation[],
 
@@ -226,9 +226,9 @@ export const profile = {
       degree: 'B.S. in Biochemistry (Minors in Biology and Mathematics)',
       institution: 'Oakland University',
       location: 'Rochester, MI',
-      period: 'Sept 2024 – Dec 2026',
+      period: '2024-09 - 2026-12',
       details: [
-        'Cumulative GPA: 3.94 / 4.00 (completed in 2.5 years, 159 earned credits including three graduate-level courses; 4.00 GPA in final 20-credit semester).',
+        'Cumulative GPA: 3.94/4.00 (completed in 2.5 years, 159 earned credits; maintained a 4.00 GPA across the final two 20-credit semesters while completing three graduate-level courses).',
         'Honors: University Honors (Summa Cum Laude), Departmental Honors, Presidential Award (Presidential Medallion), Young Honors College graduate.',
         'Honors Thesis: "Towards Predictive Chemistry of Superheavy Elements (SHEs) and Their Lighter Homologs" (Advisor: Dr. Alexander A. Rusakov) — Thesis with Distinction & Honors College Thesis Award.',
       ],
@@ -240,7 +240,7 @@ export const profile = {
       role: 'DOE SULI Research Intern',
       organization: 'Lawrence Berkeley National Laboratory (88-Inch Cyclotron)',
       location: 'Berkeley, CA',
-      period: 'Jan 2027 – Apr 2027',
+      period: '2027-01 - 2027-04',
       advisor: 'Dr. Jennifer Pore',
       category: 'research',
       highlights: [
@@ -253,7 +253,7 @@ export const profile = {
       role: 'Computational Chemistry Research Assistant',
       organization: 'Rusakov Research Group, Oakland University',
       location: 'Rochester, MI',
-      period: 'Sept 2025 – Dec 2026',
+      period: '2025-09 - 2026-12',
       advisor: 'Dr. Alexander A. Rusakov',
       category: 'research',
       highlights: [
@@ -266,7 +266,7 @@ export const profile = {
       role: 'Undergraduate Honors Thesis Researcher',
       organization: 'Young Honors College & Department of Chemistry, Oakland University',
       location: 'Rochester, MI',
-      period: 'Sept 2024 – Dec 2026',
+      period: '2024-09 - 2026-12',
       advisor: 'Dr. Alexander A. Rusakov',
       category: 'research',
       highlights: [
@@ -278,7 +278,7 @@ export const profile = {
       role: 'Environmental Chemistry Research Assistant',
       organization: 'Oakland University',
       location: 'Rochester, MI',
-      period: 'Feb 2025 – Sept 2025',
+      period: '2025-02 - 2025-09',
       category: 'research',
       highlights: [
         'Collected wastewater and sewage samples and prepared experimental assays for biological surveillance.',
@@ -289,7 +289,7 @@ export const profile = {
       role: 'Medical Assistant',
       organization: 'Get Well Urgent Care',
       location: 'Michigan',
-      period: 'Nov 2024 – Dec 2026',
+      period: '2024-11 - 2026-12',
       category: 'clinical',
       highlights: [
         'Executed patient triage, medical histories, vitals, and clinical procedures including 12-lead EKGs, venipunctures (blood draws), and ocular/aural lavages.',
@@ -300,41 +300,43 @@ export const profile = {
 
   honors: [
     {
-      date: '2027',
+      date: '2027-01',
       title: 'DOE Science Undergraduate Laboratory Internship (SULI) Fellowship',
       organization: 'Lawrence Berkeley National Laboratory',
     },
     {
-      date: '12/2026',
+      date: '2026-12',
       title: 'University Honors (Summa Cum Laude) & Departmental Honors in Biochemistry',
       organization: 'Oakland University',
     },
     {
-      date: '12/2026',
+      date: '2026-12',
       title: 'Presidential Award (Presidential Medallion)',
       organization: 'Oakland University',
     },
     {
-      date: '12/2026',
+      date: '2026-12',
       title: 'Thesis with Distinction & Honors College Thesis Award',
       organization: 'Young Honors College, Oakland University',
     },
     {
-      date: '06/2026',
+      date: '2026-06',
       title: 'American Chemical Society Award in Physical Chemistry',
+      organization: 'Oakland University',
     },
     {
-      date: '06/2026',
+      date: '2026-06',
       title: 'The Lisa Flynn Endowed Fund Scholarship',
+      organization: 'Oakland University',
     },
     {
-      date: '05/2026',
+      date: '2026-05',
       title: 'Best Poster Award',
       organization:
         '56th Annual Midwest Theoretical & Computational Chemistry Conference (MWTCC56)',
     },
     {
-      date: '2025–2026',
+      date: '2025 - 2026',
       title: "President's List (Fall 2026, Spring 2026, Fall 2024), Dean's List & Semester Honors",
       organization: 'Oakland University & Macomb Community College',
     },
@@ -395,7 +397,7 @@ export const profile = {
       ],
     },
     {
-      category: 'Biology & Related Coursework',
+      category: 'Biology & Related Fields',
       courses: [
         { code: 'BIO 3520', title: 'Introduction to Human Microbiology', credits: 4, grade: 'A' },
         { code: 'BIO 3501', title: 'General Microbiology Laboratory', credits: 1, grade: 'A' },

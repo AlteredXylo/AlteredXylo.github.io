@@ -74,13 +74,13 @@ h1, h2, h3, h4 {
 
 h1 {
   font-size: clamp(2rem, 4vw, 2.5rem);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.6rem;
 }
 
 h2 {
   font-size: 1.45rem;
-  margin-top: 2.75rem;
-  margin-bottom: 1rem;
+  margin-top: 2.5rem;
+  margin-bottom: 1.15rem;
   padding-bottom: 0.4rem;
   border-bottom: 1px solid var(--border);
 }
@@ -92,8 +92,12 @@ h3 {
 
 p {
   margin-top: 0;
-  margin-bottom: 1.1rem;
+  margin-bottom: 1rem;
   color: var(--text);
+}
+
+section > p:last-child {
+  margin-bottom: 0;
 }
 
 a {
@@ -166,9 +170,11 @@ blockquote {
 }
 
 .lead {
-  font-size: 1.1rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
   color: var(--text-muted);
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.5rem;
 }
 
 .tag-list {
@@ -178,7 +184,7 @@ blockquote {
   gap: 0.45rem;
   list-style: none;
   padding: 0;
-  margin: 0.65rem 0 0;
+  margin: 0.75rem 0 0;
 }
 
 .tag {
@@ -192,10 +198,35 @@ blockquote {
   white-space: nowrap;
 }
 
+.interests {
+  margin-top: 1.5rem;
+}
+
+.interests-label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.interests .tag-list {
+  gap: 0.45rem 0.4rem;
+  margin-top: 0.55rem;
+  padding-left: 0;
+  justify-content: flex-start;
+}
+
+.interests .tag {
+  font-size: 0.72rem;
+  padding: 0.2rem 0.5rem;
+}
+
 .card-list {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1.15rem;
 }
 
 .card {
@@ -391,7 +422,7 @@ blockquote {
   align-items: baseline;
   gap: 1rem;
   border-bottom: 1px solid var(--border);
-  margin-top: 2.75rem;
+  margin-top: 2.5rem;
   margin-bottom: 1.15rem;
   padding-bottom: 0.4rem;
 }

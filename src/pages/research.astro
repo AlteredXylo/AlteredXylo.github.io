@@ -8,17 +8,19 @@ const researchExperience = profile.experience.filter((e) => e.category === 'rese
 <BaseLayout title="Research" description="Research interests, publications, presentations, and lab experience.">
   <h1>Research</h1>
   <p class="lead">
-    Relativistic quantum chemistry, superheavy element chemistry, and radiopharmaceutical modeling.
+    Relativistic Quantum Chemistry · Superheavy Element Chemistry · Radiopharmaceutical Modeling
   </p>
 
-  <section>
-    <h2>Research Interests</h2>
-    <ul class="tag-list">
-      {profile.researchInterests.map((interest) => (
-        <li class="tag">{interest}</li>
-      ))}
-    </ul>
-  </section>
+  {profile.researchInterests.length > 0 && (
+    <div class="interests">
+      <span class="interests-label">Research Interests:</span>
+      <ul class="tag-list">
+        {profile.researchInterests.map((interest) => (
+          <li class="tag">{interest}</li>
+        ))}
+      </ul>
+    </div>
+  )}
 
   <section>
     <h2>Publications &amp; Manuscripts</h2>
@@ -109,21 +111,21 @@ const researchExperience = profile.experience.filter((e) => e.category === 'rese
 
   <section>
     <h2>Research Experience</h2>
-    <div class="timeline">
+    <div class="card-list">
       {researchExperience.map((item) => (
-        <div class="timeline-item">
+        <article class="card experience-card">
           <div class="card-header">
-            <h3>{item.role}</h3>
+            <h3 class="card-title">{item.role}</h3>
             <span class="card-meta">{item.period}</span>
           </div>
-          <p class="muted">
+          <p class="experience-meta muted">
             {item.organization} · {item.location}
             {item.advisor && <> · Advisor: {item.advisor}</>}
           </p>
-          <ul>
+          <ul class="experience-bullets">
             {item.highlights.map((bullet) => <li>{bullet}</li>)}
           </ul>
-        </div>
+        </article>
       ))}
     </div>
   </section>
@@ -132,12 +134,12 @@ const researchExperience = profile.experience.filter((e) => e.category === 'rese
 <style>
   .pub-authors {
     font-size: 0.94rem;
-    margin-bottom: 0.2rem;
+    margin-bottom: 0.25rem;
   }
 
   .pub-venue {
     font-size: 0.9rem;
-    margin-bottom: 0.65rem;
+    margin-bottom: 0.7rem;
   }
 
   .pub-venue:last-child {
@@ -150,7 +152,7 @@ const researchExperience = profile.experience.filter((e) => e.category === 'rese
   }
 
   .bibtex {
-    margin-top: 0.85rem;
+    margin-top: 0.75rem;
     font-size: 0.88rem;
   }
 
@@ -170,18 +172,27 @@ const researchExperience = profile.experience.filter((e) => e.category === 'rese
     margin-bottom: 0;
   }
 
-  .timeline {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-
-  .timeline-item h3 {
+  .experience-card .card-title {
+    font-size: 1.15rem;
     margin: 0;
   }
 
-  .timeline-item p {
-    margin-bottom: 0.55rem;
-    font-size: 0.93rem;
+  .experience-meta {
+    font-size: 0.85rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .experience-bullets {
+    font-size: 0.96rem;
+    line-height: 1.6;
+    margin-bottom: 0;
+  }
+
+  .experience-bullets li {
+    margin-bottom: 0.35rem;
+  }
+
+  .experience-bullets li:last-child {
+    margin-bottom: 0;
   }
 </style>

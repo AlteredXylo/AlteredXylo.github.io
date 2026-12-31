@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import DinoGame from '../../components/DinoGame.astro';
 
 const projects = (await getCollection('projects'))
   .filter((p) => !p.data.draft)
@@ -10,15 +11,30 @@ const projects = (await getCollection('projects'))
 <BaseLayout title="Projects" description="Selected research, software, and coursework projects.">
   <h1>Projects</h1>
   <p class="lead">
-    Selected software, research prototypes, and coursework projects.
+    Selected Software · Research Prototypes · Coursework Projects
   </p>
 
   {projects.length === 0 ? (
-    <p class="muted">
-      Detailed project write-ups, repositories, and compiled manuscripts will be posted here once
-      associated work is published. In the meantime, see my <a href="/research">Research</a> and{' '}
-      <a href="/cv">CV</a> pages for an overview of ongoing projects.
-    </p>
+    <>
+      <p class="muted">
+        Detailed project write-ups, repositories, and compiled manuscripts will be posted here once
+        associated work is published. In the meantime, see my <a href="/research">Research</a> and{' '}
+        <a href="/cv">CV</a> pages for an overview of ongoing projects.
+      </p>
+      <DinoGame />
+      <div class="projects-media-wrap">
+        <video
+          class="projects-media"
+          src="/projects-preview.mp4"
+          autoplay
+          loop
+          muted
+          playsinline
+          disablepictureinpicture
+          aria-label="Projects coming soon animation"
+        ></video>
+      </div>
+    </>
   ) : (
     <div class="card-list">
       {projects.map((project) => (
@@ -59,5 +75,24 @@ const projects = (await getCollection('projects'))
     padding: 0;
     margin: 0;
     font-size: 1.2rem;
+  }
+
+  .projects-media-wrap {
+    margin: 1.75rem auto 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .projects-media {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    pointer-events: none;
   }
 </style>

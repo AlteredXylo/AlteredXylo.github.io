@@ -8,9 +8,12 @@ const clinicalExperience = profile.experience.filter((e) => e.category === 'clin
 
 <BaseLayout title="CV" description={`Curriculum Vitae of ${profile.name}`}>
   <div class="cv-top">
-    <div>
+    <div class="cv-header-main">
       <h1>Curriculum Vitae</h1>
-      <p class="lead">{profile.fullName} · {profile.affiliation}</p>
+      <div class="cv-subtitle">
+        <p class="cv-name">{profile.fullName}</p>
+        <p class="cv-affiliation">{profile.affiliation}</p>
+      </div>
     </div>
     {profile.links.cvPdf && (
       <a class="btn btn-primary" href={profile.links.cvPdf} target="_blank" rel="noreferrer">
@@ -193,15 +196,40 @@ const clinicalExperience = profile.experience.filter((e) => e.category === 'clin
     align-items: flex-start;
     gap: 1rem;
     flex-wrap: wrap;
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem;
   }
 
-  .cv-top .lead {
-    margin-bottom: 0;
+  .cv-header-main {
+    min-width: 0;
+  }
+
+  .cv-subtitle {
+    display: flex;
+    flex-direction: column;
+    gap: 0.05rem;
+    font-family: var(--font-sans);
+    line-height: 1.35;
+  }
+
+  .cv-name {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .cv-affiliation {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--text-muted);
   }
 
   .cv-entry {
-    margin-bottom: 1.4rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .cv-entry:last-child {
+    margin-bottom: 0;
   }
 
   .cv-entry h3 {
@@ -209,12 +237,32 @@ const clinicalExperience = profile.experience.filter((e) => e.category === 'clin
   }
 
   .cv-entry p {
-    margin-bottom: 0.45rem;
+    margin-bottom: 0.5rem;
     font-size: 0.93rem;
+  }
+
+  .cv-entry ul {
+    margin-bottom: 0;
+  }
+
+  .cv-entry li {
+    margin-bottom: 0.35rem;
+  }
+
+  .cv-entry li:last-child {
+    margin-bottom: 0;
+  }
+
+  .cv-pubs {
+    margin-bottom: 0;
   }
 
   .cv-pubs li {
     margin-bottom: 0.75rem;
+  }
+
+  .cv-pubs li:last-child {
+    margin-bottom: 0;
   }
 
   .cv-list {
@@ -227,7 +275,8 @@ const clinicalExperience = profile.experience.filter((e) => e.category === 'clin
     display: grid;
     grid-template-columns: 7.5rem 1fr;
     gap: 0.75rem;
-    padding: 0.5rem 0;
+    padding: 0.55rem 0;
+    margin: 0;
     border-bottom: 1px solid var(--border);
   }
 
@@ -238,6 +287,7 @@ const clinicalExperience = profile.experience.filter((e) => e.category === 'clin
   .cv-date {
     color: var(--text-muted);
     font-size: 0.84rem;
+    font-variant-numeric: tabular-nums;
   }
 
   .skills-list {
@@ -248,7 +298,7 @@ const clinicalExperience = profile.experience.filter((e) => e.category === 'clin
     display: grid;
     grid-template-columns: 10rem 1fr;
     gap: 0.75rem;
-    padding: 0.45rem 0;
+    padding: 0.55rem 0;
     border-bottom: 1px solid var(--border);
   }
 
@@ -268,13 +318,13 @@ const clinicalExperience = profile.experience.filter((e) => e.category === 'clin
 
   .coursework-intro {
     font-size: 0.92rem;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.15rem;
   }
 
   .course-groups {
     display: flex;
     flex-direction: column;
-    gap: 1.75rem;
+    gap: 1.5rem;
   }
 
   .course-group h3 {
@@ -288,16 +338,42 @@ const clinicalExperience = profile.experience.filter((e) => e.category === 'clin
   }
 
   .course-table {
+    display: block;
     width: 100%;
-    border-collapse: collapse;
-    font-size: 0.9rem;
+    min-width: 620px;
+    font-size: 0.88rem;
+  }
+
+  .course-table thead,
+  .course-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .course-table tr {
+    display: grid;
+    grid-template-columns: 8.25rem minmax(0, 1fr) 3rem 4.5rem;
+    align-items: center;
+    width: 100%;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .course-table thead tr {
+    background: var(--bg-subtle);
+  }
+
+  .course-table tbody tr:last-child {
+    border-bottom: 0;
   }
 
   .course-table th,
   .course-table td {
-    padding: 0.5rem 0.75rem;
+    display: block;
+    padding: 0.48rem 0.65rem;
     text-align: left;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 0;
+    min-width: 0;
+    white-space: nowrap;
   }
 
   .course-table th {
@@ -305,18 +381,12 @@ const clinicalExperience = profile.experience.filter((e) => e.category === 'clin
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: var(--text-muted);
-    background: var(--bg-subtle);
     font-weight: 600;
-  }
-
-  .course-table tbody tr:last-child td {
-    border-bottom: 0;
   }
 
   .course-code {
     white-space: nowrap;
     color: var(--text-muted);
-    width: 8.2rem;
   }
 
   .course-note {
@@ -333,8 +403,9 @@ const clinicalExperience = profile.experience.filter((e) => e.category === 'clin
 
   .num,
   .grade-col {
-    text-align: right !important;
+    text-align: center !important;
     white-space: nowrap;
+    font-variant-numeric: tabular-nums;
   }
 
   .grade-pill {
